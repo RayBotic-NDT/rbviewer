@@ -1,0 +1,25 @@
+# Changelog
+
+Changes to the public preview of the RayBotic Viewer. The version follows the
+rbscan release the viewer reads.
+
+<!-- Maintained by hand; only what users of the preview see. Each release tag
+     vX.Y.Z published to GitHub needs a section "## [X.Y.Z]" here:
+     scripts/publish_github_release.ps1 takes it as the release notes and
+     copies this file to the GitHub repository as CHANGELOG.md. -->
+
+## [Unreleased]
+
+## [0.3.1] - 2026-11-05
+
+First public preview.
+
+### Added
+
+- Projection view: play through a series, window/level, colour maps, filters,
+  intensity profile, sinogram.
+- Volume slices in three planes and a 3D volume view.
+- Trajectory view: the projections and the volume together in 3D, with the
+  source and detector positions of the scan.
+- Open rbscan scans (scan format 1.0) and Fraunhofer EZRT projections and
+  volumes. Scans are only read, never modified.

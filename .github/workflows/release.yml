@@ -1,0 +1,74 @@
+# Creates the GitHub release for a tag vX.Y.Z pushed by the GitLab job
+# release:github (scripts/publish_github_release.ps1 in the viewer repository,
+# which also keeps this file up to date - edit it there, not here).
+#
+# The tagged commit carries the release files in release/ (ZIP + .sha256); the
+# notes are the section "## [X.Y.Z]" of CHANGELOG.md. A tag pushed again
+# updates the release and replaces its files.
+#
+# No `uses:` actions: the organisation allows none from outside it. git and
+# the gh CLI come with the runner.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch the tagged commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # With the workflow token, so this works while the repository is
+          # still private too (GitHub masks the token in the log).
+          git init -q .
+          git fetch -q --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            "refs/tags/${GITHUB_REF_NAME}"
+          git checkout -q FETCH_HEAD
+
+      - name: Release notes
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v head="## [${version}]" '
+            /^## \[/ { p = (index($0, head) == 1); next }
+            p
+          ' CHANGELOG.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then
+            echo "::error::CHANGELOG.md has no section '## [${version}]'"
+            exit 1
+          fi
+          for sha in release/*.sha256; do
+            [ -f "$sha" ] || continue
+            printf '\n**SHA-256**\n\n```\n%s\n```\n' "$(cat "$sha")" >> notes.md
+          done
+          cat notes.md
+
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          version="${tag#v}"
+          title="RayBotic Viewer ${version} (Preview)"
+          flags=()
+          case "$version" in 0.*) flags+=(--prerelease) ;; esac
+          shopt -s nullglob
+          files=(release/*)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "::error::No release files in release/ of ${tag}"
+            exit 1
+          fi
+          if gh release view "$tag" > /dev/null 2>&1; then
+            gh release edit "$tag" --title "$title" --notes-file notes.md "${flags[@]}"
+            gh release upload "$tag" "${files[@]}" --clobber
+          else
+            gh release create "$tag" "${files[@]}" --verify-tag --title "$title" \
+              --notes-file notes.md "${flags[@]}"
+          fi
