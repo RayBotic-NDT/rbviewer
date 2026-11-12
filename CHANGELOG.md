@@ -10,6 +10,15 @@ rbscan release the viewer reads.
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-11-12
+
+### Added
+
+- Annotations and reports: set markers, measure distances and angles, draw
+  sections and generate an HTML report from them (with your name, company and
+  logo), or export the measurements as CSV. Annotations are not saved in the
+  preview; the report and the CSV are written next to the scan.
+
 ## [0.3.1] - 2026-11-05
 
 First public preview.
@@ -21,5 +30,5 @@ First public preview.
 - Volume slices in three planes and a 3D volume view.
 - Trajectory view: the projections and the volume together in 3D, with the
   source and detector positions of the scan.
-- Open rbscan scans (scan format 1.0) and Fraunhofer EZRT projections and
+- Open rbscan scans (scan format 1.0) and FhG projections and
   volumes. Scans are only read, never modified.

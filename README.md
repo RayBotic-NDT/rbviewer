@@ -18,10 +18,10 @@ its robot CT cells. It only reads data: scans are never modified.
 | **Projections** | Play through a projection series frame by frame or as a movie. Window/level, gamma, colour maps, inversion, filters, intensity profiles, sinogram. Full float precision on the GPU, no JPEG round trips. |
 | **Volumes** | Slices in three planes and a ray-cast 3D volume view. |
 | **Trajectory** | Projections and volume together in 3D, along the source and detector positions of the scan. Click a position to jump to its projection. |
-| **Formats** | [rbscan](https://raybotic-ndt.com) scans (`scan.rbscan.h5`) and `*.rbscan` archives, Fraunhofer EZRT projections (`.raw`) and volumes (`.rek`). |
+| **Annotations & reports** | Markers, distances, angles and sections on projections and volume slices. Generate an HTML report (with your name, company and logo) or export the measurements as CSV. Annotations are not saved in the preview. |
+| **Formats** | [rbscan](https://raybotic-ndt.com) as the base format: scans (`scan.rbscan.h5`) and `*.rbscan` archives. Import of FhG projections (`.raw`) and volumes (`.rek`). |
 
-Not part of the preview: reconstruction, markers and measurements, saving
-sessions, conversion between formats, and the connection to the CT cell.
+Not part of the preview: reconstruction, saving annotations and sessions, conversion between formats, and the connection to the CT cell.
 
 ## Getting started
 
@@ -31,7 +31,7 @@ sessions, conversion between formats, and the connection to the CT cell.
    administrator rights.
 3. **File > Open Folder** and pick
    - the folder holding `scan.rbscan.h5` for an rbscan scan, or
-   - a folder of EZRT `.raw` projections.
+   - a folder of FhG `.raw` projections.
 
    **File > Load Session** opens `*.rbscan` archives.
 
