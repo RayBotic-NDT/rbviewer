@@ -25,10 +25,12 @@ Not part of the preview: reconstruction, saving annotations and sessions, conver
 
 ## Getting started
 
-1. Download `RayBotic-Viewer-Preview-<version>-win64.zip` from the
-   [latest release](../../releases/latest).
-2. Unzip it anywhere and run `bin\raybotic_viewer.exe`. No installation, no
-   administrator rights.
+1. Download from the [latest release](../../releases/latest) either the
+   installer `RayBotic-Viewer-Preview-<version>-win64-setup.exe` or the
+   portable `RayBotic-Viewer-Preview-<version>-win64.zip`.
+2. Run the installer (installs for the current user, no administrator rights)
+   and start *RayBotic Viewer Preview* from the Start menu - or unzip the ZIP
+   anywhere and run `bin\raybotic_viewer.exe`.
 3. **File > Open Folder** and pick
    - the folder holding `scan.rbscan.h5` for an rbscan scan, or
    - a folder of FhG `.raw` projections.

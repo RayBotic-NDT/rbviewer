@@ -10,6 +10,19 @@ rbscan release the viewer reads.
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-11-12
+
+### Added
+
+- Windows installer (`RayBotic-Viewer-Preview-<version>-win64-setup.exe`)
+  beside the portable ZIP: installs for the current user without administrator
+  rights, with Start menu entry and uninstaller.
+
+### Fixed
+
+- Icons and the UI fonts were missing in the preview; the package now ships
+  them.
+
 ## [0.3.2] - 2026-11-12
 
 ### Added
