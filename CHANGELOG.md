@@ -10,6 +10,17 @@ rbscan release the viewer reads.
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-11-13
+
+### Added
+
+- Start screen: open an rbscan scan or a FhG folder (.raw/.rek) or a session,
+  and reopen recently opened datasets with one click.
+- Loading screen at start that lists the viewer's modules; the ones not part
+  of the preview are marked as not available. A click or key skips it.
+- The window's title bar is now the viewer's own menu bar (drag, double-click
+  to maximise, minimise / maximise / close).
+
 ## [0.3.3] - 2026-11-12
 
 ### Added
