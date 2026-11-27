@@ -10,6 +10,18 @@ rbscan release the viewer reads.
 
 ## [Unreleased]
 
+## [0.3.5] - 2026-11-26
+
+### Added
+- **Compare Reconstructions** panel (View menu): two volumes, A and B, side by
+  side or as tabs (`X` blinks between them), always on the same slice - also
+  when their voxel sizes or boxes differ. Window, colormap and zoom are shared.
+- 3D metrics in the comparison: A against B (grey-value fit, MAE, RMSE, PSNR,
+  correlation, SSIM) and each volume on its own (noise, SNR/CNR, histogram,
+  edge sharpness and MTF). Run on the GPU, on the CPU without it. *Save
+  report…* writes an HTML report and a CSV with every value.
+- Dynamic `0.3.4+` version readout in the start screen, loading screen, and About dialog, plus a **Geometry calibration** module availability entry on the loading screen (marked unavailable in the public preview).
+
 ## [0.3.4] - 2026-11-13
 
 ### Added
