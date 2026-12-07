@@ -10,6 +10,62 @@ rbscan release the viewer reads.
 
 ## [Unreleased]
 
+## [0.3.8] - 2026-12-07
+
+### Added
+- **Show and hide overlays.** Right-click the projection, the volume slice
+  (also each MPR plane) or the 3D volume view and use *Overlays*. Switch each
+  layer on or off: markers, measurements, sections, crosshair, axes, scale
+  bar and more. *Alle einblenden* / *Alle ausblenden* switch all layers.
+  Hidden markers cannot be picked or dragged. The viewer keeps the choice per
+  view after a restart.
+
+### Fixed
+- **Closing a dataset or opening a session starts clean.** The volume, the
+  comparison and the results of the old data no longer stay and mix with the
+  next dataset.
+
+## [0.3.6] - 2026-12-07
+
+### Added
+- **Annotate a volume on its own.** With only a volume open (FhG `.rek`/`.raw`
+  or rbscan, no projections), set markers, measure distances and angles, draw
+  sections and make reports in the volume slice.
+- **MPR planes in their own windows.** *Eigene Fenster* in the MPR bar puts
+  the three planes into windows that you can dock anywhere. Close all three
+  to go back to the tiles.
+
+### Changed
+- **Reports in the report language.** *Firma & Berichte › Berichtssprache*
+  sets the language of the HTML reports, independent of the UI language.
+- **Layout files per user.** The window layout is saved in
+  `%APPDATA%\RayBotic\`, so it is kept also when the viewer is installed in a
+  read-only folder.
+- **Volume file in the slice toolbar.** The open volume's file name is a chip
+  at the start of the *Volumen-Schnitt* toolbar. Click it to load or close a
+  volume.
+- **Windowing in one place.** Window and level are set in *Fenster / Kontrast*
+  (right-drag and *Auto* in the image stay). *Profillinie* and *Profil A→B*
+  are one *Profil* button.
+
+### Fixed
+- Folders, scans and volumes with characters outside the Windows code page
+  (e.g. Greek, Cyrillic, Japanese) in their path no longer crash the viewer.
+- Too little memory for a dataset or volume shows a message instead of
+  closing the viewer.
+- Closing or switching a dataset during playback could crash the viewer.
+- Picking another scan in the projection view could crash the viewer.
+- Images larger than the graphics card's largest texture (more than 16384
+  projections in a sinogram) are shown reduced instead of black.
+- Upper-case `.RAW` projections next to a `.rek` volume no longer load the
+  volume as a projection.
+- CSV exports are safe for Excel: a field that starts with `=`, `+`, `-` or
+  `@` is not run as a formula.
+- Region reports whose names give the same file name no longer overwrite
+  each other.
+- English texts for write errors and file dialog filters.
+- Frames shown again stay in the cache (least-recently-used).
+
 ## [0.3.5] - 2026-11-26
 
 ### Added
